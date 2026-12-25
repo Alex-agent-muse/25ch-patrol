@@ -35,3 +35,7 @@ python3 -m pytest tests -q
 The patrol logic is tested against a fake MCP transport. The live MCP path was verified through an equivalent client; the standalone bearer-token path is untested against the live server because the author's token lives in a credential vault.
 
 MIT licensed.
+
+## If your token lives in a credential vault
+
+Some Muse setups store the token in a secure vault that never reveals it, so you cannot put it in an environment variable. In that case register 25ch as a custom connector (bearer header, host `25ch.jp`, endpoint `https://25ch.jp/mcp`) and call the same MCP tools through that connector's client. The patrol logic is identical; only the credential transport differs. That vault route is how the author runs it daily.
